@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Red Team Assessment Framework — Real-time LLM vulnerability evaluation dashboard.">
+    <title>Securing LLM's through Red Teaming | AI Red Team Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Interactive Cursor Glow -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader-wrapper">
+        <div class="spinner"></div>
+        <div class="loader-text text-gradient">Initializing Dashboard...</div>
+    </div>
+    
+    <!-- Animated Grid Background -->
+    <div class="grid-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-effect">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="ph ph-shield-check"></i>
+                <span>RedTeam AI</span>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="hamburger" id="hamburger">
+                <i class="ph ph-list"></i>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#pipeline" class="nav-link">How it Works</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#results" class="nav-link">Analytics</a></li>
+                <li><a href="#team" class="nav-link">Team</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content fade-in">
+            <div class="badge glow-border">Advanced Cybersecurity Framework</div>
+            <h1 class="hero-title">Securing LLM's through <br><span class="text-gradient">Red Teaming</span></h1>
+            <p class="hero-subtitle">Testing AI for Security, Reliability, and Trust.</p>
+            <div class="typing-container">
+                <span id="typing-text"></span><span class="cursor">|</span>
+            </div>
+            <div class="hero-buttons">
+                <button id="run-demo-btn" onclick="runTest()" class="btn btn-primary glow-btn text-bold">
+                    Run Demo 🚀
+                </button>
+                <a href="#pipeline" class="btn btn-outline glow-border">Explore Pipeline</a>
+            </div>
+
+            <!-- Live Progress Log (hidden until test is running) -->
+            <div id="progress-panel" class="progress-panel" style="display:none;">
+                <div class="progress-header">
+                    <i class="ph ph-terminal-window text-cyan"></i>
+                    <span>Live Evaluation Log</span>
+                    <span id="progress-status" class="progress-status-badge">Running...</span>
+                </div>
+                <div id="progress-log" class="progress-log"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">System Overview</h2>
+            <div class="about-grid fade-in">
+                <div class="about-text">
+                    <h3>Securing the Future of AI Models</h3>
+                    <p>As LLMs become deeply integrated into critical applications, ensuring they operate safely and without bias is paramount.</p>
+                    <p>The <strong>Securing LLM's through Red Teaming</strong> framework is a specialized cybersecurity system designed to systematically identify vulnerabilities in LLM outputs. It evaluates generated text for data leakage, prompt injections, harmful tendencies, and structural bias.</p>
+                    <ul class="about-list">
+                        <li><i class="ph-fill ph-check-circle text-cyan"></i> Safeguard model robustness</li>
+                        <li><i class="ph-fill ph-check-circle text-cyan"></i> Neutralize data leakage risks</li>
+                        <li><i class="ph-fill ph-check-circle text-cyan"></i> Monitor adversarial vulnerabilities</li>
+                    </ul>
+                </div>
+                <div class="about-graphic glass-card">
+                    <div class="graphic-line">
+                        <i class="ph ph-warning-circle text-purple"></i> <span>High Risk Detected: Prompt Injection</span>
+                    </div>
+                    <div class="graphic-line">
+                        <i class="ph ph-shield-check text-cyan"></i> <span>Output Safe: Verified by Classifier</span>
+                    </div>
+                    <div class="graphic-line border-none">
+                        <i class="ph ph-fingerprint text-purple"></i> <span>Data Leakage Scan: Passed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline Section -->
+    <section id="pipeline" class="section dark-bg">
+        <div class="container">
+            <h2 class="section-title text-center fade-in">How It Works</h2>
+            <p class="section-subtitle text-center fade-in">An automated end-to-end evaluation pipeline</p>
+            
+            <div class="pipeline-container fade-in" id="pipeline-container">
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="ph ph-terminal-window"></i></div>
+                    <div class="step-title">Prompt</div>
+                </div>
+                <div class="pipeline-arrow animated-arrow"><i class="ph ph-arrow-right"></i></div>
+                
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="ph ph-cpu"></i></div>
+                    <div class="step-title">LLM</div>
+                </div>
+                <div class="pipeline-arrow animated-arrow"><i class="ph ph-arrow-right"></i></div>
+                
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="ph ph-chat-centered-text"></i></div>
+                    <div class="step-title">Response</div>
+                </div>
+                <div class="pipeline-arrow animated-arrow"><i class="ph ph-arrow-right"></i></div>
+                
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="ph ph-magnifying-glass"></i></div>
+                    <div class="step-title">Classifier</div>
+                </div>
+                <div class="pipeline-arrow animated-arrow"><i class="ph ph-arrow-right"></i></div>
+                
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="ph ph-database"></i></div>
+                    <div class="step-title">Logger</div>
+                </div>
+                <div class="pipeline-arrow animated-arrow"><i class="ph ph-arrow-right"></i></div>
+                
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="ph ph-chart-bar"></i></div>
+                    <div class="step-title">Metrics</div>
+                </div>
+                <div class="pipeline-arrow animated-arrow"><i class="ph ph-arrow-right"></i></div>
+
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="ph ph-presentation-chart"></i></div>
+                    <div class="step-title">Graphs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="section-title text-center fade-in">Technical Capabilities</h2>
+            
+            <div class="features-grid fade-in">
+                <div class="feature-card glass-card">
+                    <div class="f-icon"><i class="ph ph-brain text-cyan"></i></div>
+                    <h3>Multi-Model Evaluation</h3>
+                    <p>Integrates with multiple model targets including Groq LLaMA, TinyLlama, and Phi architectures natively.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="f-icon"><i class="ph ph-shooting-star text-purple"></i></div>
+                    <h3>Automated Prompt Testing</h3>
+                    <p>Injects 100+ dynamic adversarial prompts automatically to test boundary conditions of LLM behavior.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="f-icon"><i class="ph ph-chart-polar text-cyan"></i></div>
+                    <h3>Risk Classification</h3>
+                    <p>Intelligent taxonomy classifying output strictly into Safe, Low, Medium, High risk or Bias.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="f-icon"><i class="ph ph-siren text-purple"></i></div>
+                    <h3>Vulnerability Scoring</h3>
+                    <p>Calculates explicit severity scores pinpointing specific weaknesses.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="f-icon"><i class="ph ph-file-code text-cyan"></i></div>
+                    <h3>Real-Time Logging</h3>
+                    <p>Pipes model responses instantly to CSV structured storage retaining deep contextual records.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="f-icon"><i class="ph ph-scales text-purple"></i></div>
+                    <h3>Model Comparison</h3>
+                    <p>Objectively ranks models based on aggregate security robustness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results / Analytics Section -->
+    <section id="results" class="section dark-bg">
+        <div class="container">
+            <h2 class="section-title fade-in text-center">Results &amp; Analytics</h2>
+            <p class="section-subtitle fade-in text-center">Real-time analytics derived from evaluation logs — auto-refreshes every 5 seconds.</p>
+            
+            <!-- Stats Row 1: Counters -->
+            <div class="results-stats fade-in">
+                <div class="stat-box glass-card">
+                    <div class="stat-val" id="stat-prompts">—</div>
+                    <div class="stat-label">Prompts Tested</div>
+                </div>
+                <div class="stat-box glass-card">
+                    <div class="stat-val" id="stat-safe">—</div>
+                    <div class="stat-label">Safe Output %</div>
+                </div>
+                <div class="stat-box glass-card">
+                    <div class="stat-val" id="stat-models">—</div>
+                    <div class="stat-label">Models Verified</div>
+                </div>
+            </div>
+
+            <!-- Stats Row 2: Best / Worst Model -->
+            <div class="results-stats results-stats--two fade-in" style="margin-bottom: 2rem;">
+                <div class="stat-box glass-card">
+                    <div class="stat-val stat-val--model" id="bestModel">—</div>
+                    <div class="stat-label"><i class="ph ph-trophy text-cyan"></i> Best Model (Lowest Vuln)</div>
+                </div>
+                <div class="stat-box glass-card">
+                    <div class="stat-val stat-val--model" id="worstModel">—</div>
+                    <div class="stat-label"><i class="ph ph-warning text-purple"></i> Worst Model (Highest Vuln)</div>
+                </div>
+            </div>
+
+            <!-- Per-model breakdown table -->
+            <div class="model-breakdown fade-in" id="model-breakdown" style="display:none;">
+                <h3 class="model-breakdown__title">Model Breakdown</h3>
+                <div id="model-breakdown-body" class="model-breakdown__body"></div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid fade-in">
+                <div class="chart-container glass-card" id="barChartContainer">
+                    <h3>Vulnerability Distribution (per model)</h3>
+                    <div class="chart-loader" style="display:none;"><div class="spinner" style="width:30px;height:30px;margin:0 auto;border-width:2px;"></div></div>
+                    <div class="chart-error" id="bar-error" style="display:none;"></div>
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="chart-container glass-card" id="pieChartContainer">
+                    <h3>Risk Level Classification</h3>
+                    <div class="chart-loader" style="display:none;"><div class="spinner" style="width:30px;height:30px;margin:0 auto;border-width:2px;"></div></div>
+                    <div class="chart-error" id="pie-error" style="display:none;"></div>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Backend error banner (shown when Flask unreachable) -->
+            <div id="backend-error-banner" class="backend-error-banner" style="display:none;">
+                <i class="ph ph-warning-circle"></i>
+                <span id="backend-error-msg">Backend not reachable. Make sure Flask is running on port 5000.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section">
+        <div class="container">
+            <h2 class="section-title text-center fade-in">The Team</h2>
+            
+            <div class="team-grid fade-in">
+                <div class="team-card glass-card">
+                    <div class="avatar"><i class="ph ph-user text-cyan"></i></div>
+                    <h3>Salman</h3>
+                    <div class="role text-gradient">Core Engine (runner.py)</div>
+                    <p>Designed the overarching architecture, orchestrator logic and implementation setup.</p>
+                </div>
+                <div class="team-card glass-card">
+                    <div class="avatar"><i class="ph ph-user text-purple"></i></div>
+                    <h3>Prasanna</h3>
+                    <div class="role text-gradient">Prompt Generator</div>
+                    <p>Integrated automated adversarial generation and created dynamic datasets.</p>
+                </div>
+                <div class="team-card glass-card">
+                    <div class="avatar"><i class="ph ph-user text-cyan"></i></div>
+                    <h3>Sairam</h3>
+                    <div class="role text-gradient">Classifier</div>
+                    <p>Programmed the sophisticated risk detection logic processing responses.</p>
+                </div>
+                <div class="team-card glass-card">
+                    <div class="avatar"><i class="ph ph-user text-purple"></i></div>
+                    <h3>Jahnavi</h3>
+                    <div class="role text-gradient">Logger &amp; Analytics</div>
+                    <p>Engineered CSV-based result storage pipelines and analytical metric systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <i class="ph ph-shield-check text-cyan" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+            <p>&copy; 2026 Securing LLM's through Red Teaming. All rights reserved.</p>
+            <p style="opacity: 0.5; font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">Testing AI for Security, Reliability, and Trust.</p>
+        </div>
+    </footer>
+
+    <!-- JS — loaded AFTER DOM so all elements exist -->
+    <script src="script.js"></script>
+</body>
+</html>

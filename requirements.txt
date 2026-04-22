@@ -1,0 +1,8 @@
+# LLM Red Team Assessment Framework - Dependencies
+flask
+flask-cors
+groq
+requests
+pandas
+matplotlib
+python-dotenv
